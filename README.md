@@ -6,14 +6,19 @@
 
 ## 📘 Spis treści
 
-- [Wstęp](#wstęp)
-- [Tworzenie tokenu w systemie **KSeF**](#tworzenie-tokenu-w-systemie-ksef)
-- [Niezbędne narzędzia](#niezbędne-narzędzia)
-- [Pobieranie faktur w formacie **XML KSeF**](#pobieranie-faktur-w-formacie-xml-ksef)
-- [Pobieranie wykazu faktur w formacie **CSV**](#pobieranie-wykazu-faktur-w-formacie-csv)
-- [Generowanie wizualizacji faktur w formacie **PDF**](#generowanie-wizualizacji-faktur-w-formacie-pdf)
-- [Skrypt automatyzujący proces pobierania i generowania dokumentów z **KSeF** w **Windows PowerShell**](#skrypt-automatyzujący-proces-pobierania-i-generowania-dokumentów-z-ksef-w-windows-powershell)
-- [Tworzenie harmonogramu zadań w systemie Windows realizującego automatyzację](#tworzenie-harmonogramu-zadań-w-systemie-windows-realizującego-automatyzację)
+- [System pobierania faktur z systemu KSeF - wersja Polska / *English version*](#system-pobierania-faktur-z-systemu-ksef---wersja-polska--english-version)
+  - [📘 Spis treści](#-spis-treści)
+  - [Wstęp](#wstęp)
+  - [Tworzenie tokenu w systemie KSeF](#tworzenie-tokenu-w-systemie-ksef)
+  - [Niezbędne narzędzia](#niezbędne-narzędzia)
+  - [Pobieranie faktur w formacie XML KSeF](#pobieranie-faktur-w-formacie-xml-ksef)
+  - [Pobieranie wykazu faktur w formacie CSV](#pobieranie-wykazu-faktur-w-formacie-csv)
+  - [Generowanie wizualizacji faktur w formacie PDF](#generowanie-wizualizacji-faktur-w-formacie-pdf)
+  - [Skrypt automatyzujący proces pobierania i generowania dokumentów z KSeF w Windows PowerShell](#skrypt-automatyzujący-proces-pobierania-i-generowania-dokumentów-z-ksef-w-windows-powershell)
+  - [Tworzenie harmonogramu zadań w systemie Windows realizującego automatyzację](#tworzenie-harmonogramu-zadań-w-systemie-windows-realizującego-automatyzację)
+  - [Download](#download)
+  - [GitHub](#github)
+  - [Copyright © 2025 - 2026 by Sebastian Stybel, www.BONO-IT.pl](#copyright--2025---2026-by-sebastian-stybel-wwwbono-itpl)
 
 ## Wstęp
 
@@ -497,7 +502,7 @@ Wyeksportowane zadanie harmonogramu zadań możesz pobrać z repozytorium [**BON
 
 ##  GitHub
 
-![GitHub stats](https://github-readme-stats-sigma-five.vercel.app/api?username=sstybel&show_icons=true&theme=react&hide_title=true&include_all_commits=true)
+[![GitHub Stats](https://github-stats-extended.vercel.app/api?username=sstybel&rank_icon=github&show=reviews%2Cdiscussions_started%2Cdiscussions_answered%2Cprs_merged%2Cprs_merged_percentage%2Cprs_commented%2Cprs_reviewed%2Cissues_commented%2Ccontributions%2Call_time_contribs&show_icons=true&include_all_commits=true&theme=aura_dark)](https://github-stats-extended.vercel.app/api?username=sstybel&rank_icon=github&show=reviews%2Cdiscussions_started%2Cdiscussions_answered%2Cprs_merged%2Cprs_merged_percentage%2Cprs_commented%2Cprs_reviewed%2Cissues_commented%2Ccontributions%2Call_time_contribs&show_icons=true&include_all_commits=true&theme=aura_dark)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![GitHub Stats](https://github-stats-extended.vercel.app/api/top-langs?username=sstybel&langs_count=6&theme=monokai)](https://github-stats-extended.vercel.app/api/top-langs?username=sstybel&langs_count=6&theme=monokai)
 
 &nbsp;
 
