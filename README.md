@@ -1,4 +1,4 @@
-# System pobierania faktur z systemu KS<span style="color: red">e</span>F - wersja Polska / [*English version*](https://github.com/sstybel/KSeF-EN)
+# 📬 System pobierania faktur z systemu KS<span style="color: red">e</span>F - wersja Polska / [*English version*](https://github.com/sstybel/KSeF-EN)
 
 <a href="https://github.com/sstybel/KSeF-PL/releases/latest"><img alt="Static Badge" src="https://img.shields.io/badge/download-red?style=for-the-badge&label=stable&color=%23FF0000&link=https%3A%2F%2Fgithub.com%2Fsstybel%2FKSeF-PL%2Freleases%2Flatest"></a> ![GitHub Release](https://img.shields.io/github/v/release/sstybel/KSeF-PL?sort=date&display_name=release&style=for-the-badge&logo=github&label=release&link=https%3A%2F%2Fgithub.com%2Fsstybel%2FKSeF-PL) ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/sstybel/KSeF-PL/total?style=for-the-badge&logo=github&link=https%3A%2F%2Fgithub.com%2Fsstybel%2FKSeF-PL)
 
@@ -6,22 +6,22 @@
 
 ## 📘 Spis treści
 
-- [System pobierania faktur z systemu KSeF - wersja Polska / *English version*](#system-pobierania-faktur-z-systemu-ksef---wersja-polska--english-version)
+- [📬 System pobierania faktur z systemu KSeF - wersja Polska / *English version*](#-system-pobierania-faktur-z-systemu-ksef---wersja-polska--english-version)
   - [📘 Spis treści](#-spis-treści)
-  - [Wstęp](#wstęp)
-  - [Tworzenie tokenu w systemie KSeF](#tworzenie-tokenu-w-systemie-ksef)
-  - [Niezbędne narzędzia](#niezbędne-narzędzia)
-  - [Pobieranie faktur w formacie XML KSeF](#pobieranie-faktur-w-formacie-xml-ksef)
-  - [Pobieranie wykazu faktur w formacie CSV](#pobieranie-wykazu-faktur-w-formacie-csv)
-  - [Pobieranie wykazu potwierdzeń UPO sesji i faktur w formacie CSV](#pobieranie-wykazu-potwierdzeń-upo-sesji-i-faktur-w-formacie-csv)
-  - [Generowanie wizualizacji faktur i UPO w formacie PDF](#generowanie-wizualizacji-faktur-i-upo-w-formacie-pdf)
-  - [Skrypt automatyzujący proces pobierania i generowania dokumentów z KSeF w Windows PowerShell](#skrypt-automatyzujący-proces-pobierania-i-generowania-dokumentów-z-ksef-w-windows-powershell)
-  - [Tworzenie harmonogramu zadań w systemie Windows realizującego automatyzację](#tworzenie-harmonogramu-zadań-w-systemie-windows-realizującego-automatyzację)
-  - [Download](#download)
-  - [GitHub](#github)
-  - [Copyright © 2025 - 2026 by Sebastian Stybel, www.BONO-IT.pl](#copyright--2025---2026-by-sebastian-stybel-wwwbono-itpl)
+  - [📜 Wstęp](#-wstęp)
+  - [💵 Tworzenie tokenu w systemie KSeF](#-tworzenie-tokenu-w-systemie-ksef)
+  - [🛠️ Niezbędne narzędzia](#️-niezbędne-narzędzia)
+  - [🧾 Pobieranie faktur w formacie XML KSeF](#-pobieranie-faktur-w-formacie-xml-ksef)
+  - [📋 Pobieranie wykazu faktur w formacie CSV](#-pobieranie-wykazu-faktur-w-formacie-csv)
+  - [👌 Pobieranie wykazu potwierdzeń UPO sesji i faktur w formacie CSV](#-pobieranie-wykazu-potwierdzeń-upo-sesji-i-faktur-w-formacie-csv)
+  - [📑 Generowanie wizualizacji faktur i UPO w formacie PDF](#-generowanie-wizualizacji-faktur-i-upo-w-formacie-pdf)
+  - [📝 Skrypt automatyzujący proces pobierania i generowania dokumentów z KSeF w Windows PowerShell](#-skrypt-automatyzujący-proces-pobierania-i-generowania-dokumentów-z-ksef-w-windows-powershell)
+  - [📆 Tworzenie harmonogramu zadań w systemie Windows realizującego automatyzację](#-tworzenie-harmonogramu-zadań-w-systemie-windows-realizującego-automatyzację)
+  - [💾 Download](#-download)
+  - [🧑‍💻 GitHub](#-github)
+  - [©️ Copyright © 2025 - 2026 by Sebastian Stybel, www.BONO-IT.pl](#️-copyright--2025---2026-by-sebastian-stybel-wwwbono-itpl)
 
-## Wstęp
+## 📜 Wstęp
 
 W niniejszym dokumencie opisane zostanie użycie dwóch narzędzi do:
 1.	Pobierania **faktur** oraz **UPO** w formacie **XML KSeF** - [**KSeF XML Download**](https://github.com/sstybel/ksef-xml-download)
@@ -42,12 +42,12 @@ Opracowanie skupia się na stworzeniu automatyzacji polegającej na cyklicznym (
 
 Każdy miesiąc będzie posiadał swoją niezależną strukturę katalogów z wykazem **faktur** i **UPO** **KSeF XML**, listą dokumentów w pliku **CSV** i **JSON** oraz ich reprezentację wizualną faktur i UPO w formacie **PDF**.
 
-## Tworzenie tokenu w systemie KSeF
+## 💵 Tworzenie tokenu w systemie KSeF
 
 Do poprawnego funkcjonowania narzędzia [**KSeF XML Download**](https://github.com/sstybel/ksef-xml-download), niezbędne jest skonfigurowanie jednego z dwóch  mechanizmów uwierzytelniania w systemie **KSeF**:
 
-1.	Uwierzytelnianie Certyfikatem;
-2.	Uwierzytelnianie Tokenem;
+1. Uwierzytelnianie **Certyfikatem**;
+2. Uwierzytelnianie **Tokenem**;
 
 Na potrzeby tej automatyzacji wybrano metodę **uwierzytelniania Tokenem**.
 
@@ -94,7 +94,7 @@ Przeważnie po jednym lub dwóch odświeżeniach zobaczymy nasz nowy token. Toke
 
 Masz wygenerowany token i możesz przystąpić do testów i konfiguracji skryptu.
 
-## Niezbędne narzędzia
+## 🛠️ Niezbędne narzędzia
 
 Do wykonania automatyzacji, jak wspomniano we wstępie, potrzebne będą dwa narzędzia, które pobieramy z repozytorium [**GitHub**](https://github.com/sstybel):
 
@@ -134,7 +134,7 @@ PS M:\KSeF-Firma>
 
 W ten sposób mamy przegotowane środowisko do dalszej pracy.
 
-## Pobieranie faktur w formacie XML KSeF
+## 🧾 Pobieranie faktur w formacie XML KSeF
 
 Pierwszą czynność jaką wykonamy to pobierzemy faktur zakupowe (**Subject2**) i sprzedażowe (**Subject1**) za miesiąc marzec 2026 (tj. 2026-03-01). Faktury w formacie **XML KSeF** zostaną zapisane do odpowiednich katalogów, np.:
 
@@ -299,7 +299,7 @@ PS M:\KSeF-Firma>
 
 Faktury w formacie **XML KSeF** zostały pobrane.
 
-## Pobieranie wykazu faktur w formacie CSV
+## 📋 Pobieranie wykazu faktur w formacie CSV
 
 Kolejną czynność jaką wykonamy to pobranie wykazu faktur za miesiąc marzec 2026 (tj. 2026-03-01). Wykaz faktur zostanie zapisany do pliku w formacie **CSV** (**`marzec_2026.csv`**), który można będzie otworzyć w programie **Excel** w celu dalszej analizy.
 
@@ -385,7 +385,7 @@ Opis pół nagłowka **CSV** jest następujący:
 - **qrCode** - Link do strony internetowej systemu **KSeF** weryfikującej wystawienie faktury w systemie **KSeF**;
 - **fileName** - Lokalizacja pliku faktury **XML KSeF**.
 
-## Pobieranie wykazu potwierdzeń UPO sesji i faktur w formacie CSV
+## 👌 Pobieranie wykazu potwierdzeń UPO sesji i faktur w formacie CSV
 
 Kolejną czynność jaką wykonamy to pobranie wykazu UPO sesji i faktur za miesiąc marzec 2026 (tj. 2026-03-01). Wykaz UPO sesji i faktur zostanie zapisany do pliku w formacie **CSV** (**`upo_marzec_2026.csv`**), który można będzie otworzyć w programie **Excel** w celu dalszej analizy.
 
@@ -469,7 +469,7 @@ Opis pół nagłowka **CSV** jest następujący:
 - **SessionInvoicesUriExpiration** - data i godzina wygaśnięcia adresu;
 - **SessionInvoicesMode** - tryb fakturowania (**online**/**offline**).
 
-## Generowanie wizualizacji faktur i UPO w formacie PDF
+## 📑 Generowanie wizualizacji faktur i UPO w formacie PDF
 
 Ostatnią czynność jaką wykonamy to generowanie wizualizacji faktur i UPO w formacie **PDF** wg standardu [**PDF/A-3**](https://pl.wikipedia.org/wiki/PDF/A#PDF/A-3) ([**ISO 19005-3:2012**](https://www.iso.org/standard/57229.html)) za miesiąc marzec 2026 (tj. 2026-03-01). 
 
@@ -594,7 +594,7 @@ Faktury i UPO w formacie **PDF** zostały wygenerowane.
 
 ![Screen-Shot](https://github.com/sstybel/KSeF-PL/blob/main/images/11.png)
 
-## Skrypt automatyzujący proces pobierania i generowania dokumentów z KSeF w Windows PowerShell
+## 📝 Skrypt automatyzujący proces pobierania i generowania dokumentów z KSeF w Windows PowerShell
 
 Podsumowując cały powyższy algorytm postepowania opisany powyżej, pozostaje nam to wszystko oskryptować.
 
@@ -745,7 +745,7 @@ Na koniec wykonujemy pięć polecenie, zgodnie z tym co sobie zaplanowaliśmy po
 
 Kompletny skrypt można pobrać z repozytorium [**KSeF.ps1**](https://github.com/sstybel/KSeF-PL/blob/main/KSeF.ps1).
 
-## Tworzenie harmonogramu zadań w systemie Windows realizującego automatyzację
+## 📆 Tworzenie harmonogramu zadań w systemie Windows realizującego automatyzację
 
 Finalnie należy skrypt wprawić w *"ruch"*, czyli wyzwalać (uruchamiać) go cyklicznie. W systemie [**Microsoft Windows**](https://www.microsoft.com/pl-pl/windows) mamy harmonogram zadań, w którym stworzymy cykliczne zadanie.
 
@@ -763,11 +763,11 @@ Wyeksportowane zadanie harmonogramu zadań możesz pobrać z repozytorium [**BON
 
 ---
 
-## Download
+## 💾 Download
 
 <a href="https://github.com/sstybel/KSeF-PL/releases/latest"><img alt="Static Badge" src="https://img.shields.io/badge/download-red?style=for-the-badge&label=stable&color=%23FF0000&link=https%3A%2F%2Fgithub.com%2Fsstybel%2FKSeF-PL%2Freleases%2Flatest"></a> ![GitHub Release](https://img.shields.io/github/v/release/sstybel/KSeF-PL?sort=date&display_name=release&style=for-the-badge&logo=github&label=release&link=https%3A%2F%2Fgithub.com%2Fsstybel%2FKSeF-PL) ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/sstybel/KSeF-PL/total?style=for-the-badge&logo=github&link=https%3A%2F%2Fgithub.com%2Fsstybel%2FKSeF-PL)
 
-##  GitHub
+## 🧑‍💻 GitHub
 
 [![GitHub Stats](https://github-stats-extended.vercel.app/api?username=sstybel&rank_icon=github&show=reviews%2Cdiscussions_started%2Cdiscussions_answered%2Cprs_merged%2Cprs_merged_percentage%2Cprs_commented%2Cprs_reviewed%2Cissues_commented%2Ccontributions%2Call_time_contribs&show_icons=true&include_all_commits=true&theme=aura_dark)](https://github-stats-extended.vercel.app/api?username=sstybel&rank_icon=github&show=reviews%2Cdiscussions_started%2Cdiscussions_answered%2Cprs_merged%2Cprs_merged_percentage%2Cprs_commented%2Cprs_reviewed%2Cissues_commented%2Ccontributions%2Call_time_contribs&show_icons=true&include_all_commits=true&theme=aura_dark)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![GitHub Stats](https://github-stats-extended.vercel.app/api/top-langs?username=sstybel&langs_count=6&theme=monokai)](https://github-stats-extended.vercel.app/api/top-langs?username=sstybel&langs_count=6&theme=monokai)
 
@@ -775,4 +775,4 @@ Wyeksportowane zadanie harmonogramu zadań możesz pobrać z repozytorium [**BON
 
 ---
 
-## Copyright &copy; 2025 - 2026 by Sebastian Stybel, [www.BONO-IT.pl](https://www.bono-it.pl/)
+## ©️ Copyright &copy; 2025 - 2026 by Sebastian Stybel, [www.BONO-IT.pl](https://www.bono-it.pl/)
