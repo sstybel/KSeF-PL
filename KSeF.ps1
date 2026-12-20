@@ -24,10 +24,19 @@ $KSeFJSONOutputDIR = "$LocDIR/$ROK/$MIE/_KSeF_/" # Ścieżka do katalogu wyjści
 $KSeFCSVStateDIR = "$LocDIR/$ROK/$MIE/_KSeF_/State/CSV/" # Ścieżka do katalogu ze stanem pobierania faktur KSeF dla formatu CSV
 $KSeFCSVOutputDIR = "$LocDIR/$ROK/$MIE/_KSeF_/" # Ścieżka do katalogu wyjściowego dla wykazu faktur w formacie CSV
 $KSeFOutputFileNameJSON = "ksef_output_$ROK$MIE.json"  # Nazwa pliku wyjściowego z wykazem faktur w formacie JSON
+$KSeFUPOOutputFileNameJSON = "ksef_upo_output_$ROK$MIE.json"  # Nazwa pliku wyjściowego z wykazem wysłanych UPO w formacie JSON
 $KSeFOutputFileNameCSV = "ksef_output_$ROK$MIE.csv" # Nazwa pliku wyjściowego z wykazem faktur w formacie CSV
-$KSeFOutputJSON = "$KSeFJSONOutputDIR$KSeFOutputFileNameJSON" # Lokalizacja i nazwa pliku z wykazem faktur w formacie JSON - wykorzystywana przez program (ksef-pdf-generator.exe) generujący faktury w formacie PDF
+$KSeFUPOOutputFileNameCSV = "ksef_upo_output_$ROK$MIE.csv" # Nazwa pliku wyjściowego z wykazem wysłanych UPO w formacie CSV
+$KSeFUPOJSONOutputDIR = "$LocDIR/$ROK/$MIE/_KSeF_/" # Ścieżka do katalogu ze stanem pobierania UPO KSeF dla formatu CSV
+$KSeFUPOCSVOutputDIR = "$LocDIR/$ROK/$MIE/_KSeF_/" # Ścieżka do katalogu ze stanem pobierania UPO KSeF dla formatu CSV
+$KSeFStateJSON = "$LocDIR/$ROK/$MIE/_KSeF_/State/JSON/ksef_state.json" # Lokalizacja i nazwa pliku stanu (ksef_state.json) pobranych z KSeF UPO i faktur w formacie JSON - wykorzystywana przez program (ksef-pdf-generator.exe) generujący UPO i faktury w formacie PDF
 $KSeFInvSub1DIR = "$LocDIR/$ROK/$MIE/Faktury-Sprzedaz/" # Ścieżka do katalogu, gdzie mają być pobierane faktury sprzedażowe (KSeF - Subject1)
 $KSeFInvSub2DIR = "$LocDIR/$ROK/$MIE/Faktury-Zakupowe/" # Ścieżka do katalogu, gdzie mają być pobierane faktury zakupowe (KSeF - Subject2)
+$KSeFInvSub3DIR = "$LocDIR/$ROK/$MIE/Faktury-InnychFirm/" # Ścieżka do katalogu, gdzie mają być pobierane faktury zakupowe (KSeF - Subject3)
+$KSeFInvSubAuthDIR = "$LocDIR/$ROK/$MIE/Faktury-Autoryzowane/" # Ścieżka do katalogu, gdzie mają być pobierane faktury zakupowe (KSeF - SubjectAuthorized)
+$KSeFUPODIR = "$LocDIR/$ROK/$MIE/UPO/" # Ścieżka do katalogu, gdzie mają być pobierane potwierdzenia UPO wysłanych sesji oraz faktur
+
+$KSeFWatermark = "Wygenerowano Lokalnie w www.BONO-IT.pl" # Tekst znaku wodnego, który ma być dodany do faktur i UPO w formacie PDF
 
 # Tworzenie struktury katalogowej
 $NewDir = New-Item -ItemType Directory -Path $KSeFCSVOutputDIR -Force -ErrorAction SilentlyContinue
@@ -36,12 +45,21 @@ $NewDir = New-Item -ItemType Directory -Path $KSeFCSVStateDIR -Force -ErrorActio
 $NewDir = New-Item -ItemType Directory -Path $KSeFJSONStateDIR -Force -ErrorAction SilentlyContinue
 $NewDir = New-Item -ItemType Directory -Path $KSeFInvSub1DIR -Force -ErrorAction SilentlyContinue
 $NewDir = New-Item -ItemType Directory -Path $KSeFInvSub2DIR -Force -ErrorAction SilentlyContinue
+$NewDir = New-Item -ItemType Directory -Path $KSeFInvSub3DIR -Force -ErrorAction SilentlyContinue
+$NewDir = New-Item -ItemType Directory -Path $KSeFInvSubAuthDIR -Force -ErrorAction SilentlyContinue
+$NewDir = New-Item -ItemType Directory -Path $KSeFUPODIR -Force -ErrorAction SilentlyContinue
 
-# Pobieranie faktur sprzedażowych i zakupowych w formacie KSeF XML
-& $LocDIR/ksef-xml-download.exe --nip $KSeFNIP --token $KSeFToken --subject-type Subject1and2 --download-xml --xml-sub1-output-dir $KSeFInvSub1DIR --xml-sub2-output-dir $KSeFInvSub2DIR --ksef-state-dir $KSeFJSONStateDIR --output json --output-filename $KSeFOutputFileNameJSON --output-append --output-dir $KSeFJSONOutputDIR --date-from $KSeFDownloadStart $QUIET
+# Pobieranie faktur sprzedażowych, zakupowych, innych firm i autoryzowanych w formacie KSeF XML
+& $LocDIR/ksef-xml-download.exe --nip $KSeFNIP --token $KSeFToken --action InvoiceList --subject-type Subject1and2and3andAuth --download-xml --xml-sub1-output-dir $KSeFInvSub1DIR --xml-sub2-output-dir $KSeFInvSub2DIR --xml-sub3-output-dir $KSeFInvSub3DIR --xml-subauth-output-dir $KSeFInvSubAuthDIR --ksef-state-dir $KSeFJSONStateDIR --output json --output-filename $KSeFOutputFileNameJSON --output-append --output-dir $KSeFJSONOutputDIR --date-from $KSeFDownloadStart $QUIET
 
-# Pobieranie wykazu faktur sprzedażowych i zakupowych w formacie CSV
-& $LocDIR/ksef-xml-download.exe --nip $KSeFNIP --token $KSeFToken --subject-type Subject1and2 --xml-sub1-output-dir $KSeFInvSub1DIR --xml-sub2-output-dir $KSeFInvSub2DIR --ksef-state-dir $KSeFCSVStateDIR --output csv --output-filename $KSeFOutputFileNameCSV --output-append --output-dir $KSeFCSVOutputDIR --date-from $KSeFDownloadStart $QUIET
+# Pobieranie wykazu faktur sprzedażowych, zakupowych, innych firm i autoryzowanych w formacie CSV
+& $LocDIR/ksef-xml-download.exe --nip $KSeFNIP --token $KSeFToken --action InvoiceList --subject-type Subject1and2and3andAuth --download-xml --xml-sub1-output-dir $KSeFInvSub1DIR --xml-sub2-output-dir  $KSeFInvSub2DIR --xml-sub3-output-dir $KSeFInvSub3DIR --xml-subauth-output-dir $KSeFInvSubAuthDIR --ksef-state-dir $KSeFCSVStateDIR --output csv --output-filename $KSeFOutputFileNameCSV --output-append --output-dir $KSeFCSVOutputDIR --date-from $KSeFDownloadStart $QUIET
 
-# Generowanie wizualizacji faktur w formacie PDF (PDF/A-3 standard - ISO 19005-3:2012) na podstawie pobranych faktur XML z systemu KSeF
-& $LocDIR/ksef-pdf-generator.exe --state $KSeFOutputJSON $QUIET
+# Pobieranie wykazu wysłanych sesji i faktur UPO XML w formacie CSV
+& $LocDIR/ksef-xml-download.exe --nip $KSeFNIP --token $KSeFToken --action SessionHistory --download-upo-xml --xml-upo-output-dir $KSeFUPODIR --ksef-state-dir $KSeFJSONStateDIR --output csv --output-filename $KSeFUPOOutputFileNameCSV --output-append --output-dir $KSeFUPOCSVOutputDIR --date-from $KSeFDownloadStart $QUIET
+
+# Pobieranie wykazu wysłanych sesji i faktur UPO XML w formacie JSON
+& $LocDIR/ksef-xml-download.exe --nip $KSeFNIP --token $KSeFToken --action SessionHistory --download-upo-xml --xml-upo-output-dir $KSeFUPODIR --ksef-state-dir $KSeFCSVStateDIR --output json --output-filename $KSeFUPOOutputFileNameJSON --output-append --output-dir $KSeFUPOJSONOutputDIR --date-from $KSeFDownloadStart $QUIET
+
+# Generowanie wizualizacji faktur i UPO w formacie PDF (PDF/A-3 standard - ISO 19005-3:2012) na podstawie pobranych faktur i UPO XML z systemu KSeF
+& $LocDIR/ksef-pdf-generator.exe --state $KSeFStateJSON -m $KSeFWatermark $QUIET
